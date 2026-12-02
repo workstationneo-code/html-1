@@ -56,6 +56,52 @@
  body.print-revision .sheet-saved{display:none}
 }
 
+
+.study-library{margin:30px 0 0}
+.study-library-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:13px}
+.study-library-head h2{font-size:23px;letter-spacing:-.7px;margin:5px 0 2px}
+.study-library-head p{font-size:12px;color:var(--muted);margin:0}
+.study-actions{display:flex;gap:8px;flex-wrap:wrap}
+.study-tabs{display:flex;gap:7px;margin:0 0 12px}
+.study-tabs a{display:inline-block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:8px 13px;font-size:11px;font-weight:800}
+.study-tabs a:hover{border-color:var(--green)}
+.study-subject{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px;margin:0 0 13px;box-shadow:var(--shadow);scroll-margin-top:18px}
+.study-subject-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:7px}
+.study-subject-top h3{font-size:17px;margin:0}.study-subject-top p{font-size:10px;color:var(--muted);margin:2px 0 0}
+.study-lesson{border-bottom:1px solid #eeede7;padding:11px 0}
+.study-lesson:last-child{border-bottom:0}
+.study-lesson summary{cursor:pointer;font-size:13px;font-weight:850;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.study-lesson summary::-webkit-details-marker{display:none}
+.study-lesson summary:after{content:"＋";color:var(--green);font-size:15px}
+.study-lesson[open] summary:after{content:"−"}
+.lesson-content{padding:10px 0 3px;font-size:12px;line-height:1.65;color:#3f4942}
+.lesson-content p{margin:6px 0}
+.lesson-content h4{font-size:11px;color:var(--green);letter-spacing:.4px;margin:12px 0 4px;text-transform:uppercase}
+.lesson-content ul{padding-left:19px;margin:5px 0}
+.formula{background:#f1f3ed;border-left:3px solid var(--green);padding:9px 11px;margin:8px 0;border-radius:0 6px 6px 0;font-weight:750;color:#263b30}
+.example{background:#f8f6f0;border:1px solid #ebe7dc;border-radius:7px;padding:10px 12px;margin:8px 0}
+.answer{color:var(--green);font-weight:800}
+.study-callout{font-size:10px;color:var(--muted);margin:10px 1px 0}
+@media(max-width:650px){.study-library-head{align-items:flex-start;flex-direction:column}.study-actions{width:100%}.study-actions .btn{flex:1}.study-subject{padding:13px}}
+@media print{
+ body.print-study .app>*:not(.study-library){display:none!important}
+ body.print-study .app{max-width:none;padding:0}
+ body.print-study .study-library{display:block!important;margin:0}
+ body.print-study .study-library-head{padding-bottom:9pt;border-bottom:1pt solid var(--green)}
+ body.print-study .study-library-head h2{font-family:Georgia,serif;font-size:23pt}
+ body.print-study .study-actions,body.print-study .study-tabs{display:none!important}
+ body.print-study .study-subject{box-shadow:none;border:0;border-radius:0;padding:8pt 0;margin:0;break-before:page}
+ body.print-study .study-subject:first-of-type{break-before:auto}
+ body.print-study .study-subject-top{border-bottom:1pt solid #9aa99d}
+ body.print-study .study-lesson{break-inside:avoid;padding:7pt 0}
+ body.print-study .study-lesson summary{font-size:10pt}
+ body.print-study .study-lesson summary:after{display:none}
+ body.print-study .study-lesson>*:not(summary){display:block!important}
+ body.print-study .lesson-content{font-size:9pt;line-height:1.5}
+ body.print-study .formula,body.print-study .example{background:#f5f5f0!important}
+ body.print-study .study-callout{display:none}
+}
+
 @media(max-width:850px){.app{padding:20px 20px 40px}.intro{grid-template-columns:1fr 260px;gap:18px}.question-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:650px){.app{padding:16px 13px 32px}.topbar{padding-bottom:15px}.intro{grid-template-columns:1fr;padding:27px 0 18px;gap:17px}.intro h1{font-size:36px}.dashboard{gap:8px;grid-template-columns:1fr 1fr}.metric{padding:13px;min-height:112px}.metric-main{grid-column:1/-1;min-height:120px}.metric-value{font-size:29px}.subjects{grid-template-columns:1fr}.content-heading{align-items:start}.legend{display:none}.details{grid-template-columns:1fr}.footer{align-items:flex-start;flex-direction:column}.footer-actions{width:100%}.footer-actions .btn{flex:1}.top-actions .btn{padding:8px 10px}}
 @media(max-width:390px){.question-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.intro h1{font-size:32px}.brand-sub{font-size:9px}}
@@ -158,6 +204,115 @@
     <div class="sheet-bottom"><span class="sheet-saved" id="sheetSaved">This worksheet saves automatically for the selected exam.</span><button class="btn" id="clearSheet" type="button">Clear worksheet</button></div>
   </section>
 </section>
+
+<section class="study-library" aria-labelledby="studyLibraryTitle">
+ <div class="study-library-head"><div><div class="kicker">Learn the material</div><h2 id="studyLibraryTitle">SAT study guide</h2><p>Start with the explanation, follow the worked example, then try the practice question.</p></div><div class="study-actions"><button class="btn btn-dark" id="printStudy" type="button">Print study guide</button></div></div>
+ <nav class="study-tabs" aria-label="Study guide subjects"><a href="#mathStudy">Mathematics</a><a href="#englishStudy">Reading &amp; Writing</a></nav>
+ <article class="study-subject" id="mathStudy">
+  <div class="study-subject-top"><div><h3>01 / SAT Mathematics</h3><p>Core concepts, formulas, worked examples and practice</p></div><span class="revision-progress">Math</span></div>
+  <details class="study-lesson" open><summary>1. Linear equations and inequalities</summary><div class="lesson-content">
+   <p>A linear equation describes a relationship with a constant rate of change. Your goal is to isolate the variable while doing the same operation to both sides.</p>
+   <div class="formula">ax + b = c → x = (c − b) ÷ a</div>
+   <p><b>Example:</b> Solve 3x + 7 = 22. Subtract 7 from both sides: 3x = 15. Divide by 3: <b>x = 5</b>.</p>
+   <h4>Remember</h4><ul><li>Undo addition/subtraction before multiplication/division.</li><li>For inequalities, reverse the sign only when multiplying or dividing by a negative number.</li><li>Check your answer by substituting it into the original equation.</li></ul>
+   <div class="example"><b>Try it:</b> 4x − 9 = 19. What is x?<br><span class="answer">Answer: x = 7.</span> Add 9 to get 4x = 28, then divide by 4.</div>
+  </div></details>
+  <details class="study-lesson"><summary>2. Slope, lines and systems of equations</summary><div class="lesson-content">
+   <p>A line can be written as y = mx + b. The slope m tells you how much y changes when x increases by 1. The y-intercept b is where the line crosses the y-axis.</p>
+   <div class="formula">Slope: m = (y₂ − y₁) / (x₂ − x₁)</div>
+   <p><b>Example:</b> The line through (2, 5) and (4, 11) has slope (11 − 5)/(4 − 2) = 3. Using y = 3x + b and (2,5), b = −1. So y = 3x − 1.</p>
+   <p>A system is a pair of equations. Its solution is the point that satisfies both. Use substitution when one variable is already isolated; use elimination when adding or subtracting equations cancels a variable.</p>
+   <div class="example"><b>Try it:</b> y = x + 2 and y = 10 − 2x. Find their intersection.<br><span class="answer">Answer: (x, y) = (8/3, 14/3).</span> Set x + 2 = 10 − 2x, so 3x = 8.</div>
+  </div></details>
+  <details class="study-lesson"><summary>3. Ratios, rates, percentages and proportions</summary><div class="lesson-content">
+   <p>A ratio compares quantities. A rate compares quantities with different units. Keep units consistent and identify what the question asks you to find.</p>
+   <div class="formula">Percent change = (change ÷ original amount) × 100%</div>
+   <p><b>Example:</b> A price rises from $40 to $50. The increase is $10. Percent increase = 10/40 × 100% = <b>25%</b>.</p>
+   <h4>Common traps</h4><ul><li>Percent increase and decrease use the original amount as the denominator.</li><li>Convert units before comparing rates.</li><li>“A is 20% of B” means A = 0.20B.</li></ul>
+   <div class="example"><b>Try it:</b> A 60-liter tank is 35% full. How many liters are in it?<br><span class="answer">Answer: 21 liters.</span> 0.35 × 60 = 21.</div>
+  </div></details>
+  <details class="study-lesson"><summary>4. Quadratics and nonlinear equations</summary><div class="lesson-content">
+   <p>A quadratic has a squared variable and can be written ax² + bx + c = 0. Its graph is a parabola. The solutions (roots or zeros) are the x-values where the graph crosses the x-axis.</p>
+   <div class="formula">Quadratic formula: x = (−b ± √(b² − 4ac)) / 2a</div>
+   <p><b>Example:</b> x² − 5x + 6 = 0 factors into (x − 2)(x − 3) = 0, so x = 2 or x = 3.</p>
+   <h4>What to know</h4><ul><li>Factor when the expression separates into simple binomials.</li><li>Use the quadratic formula when factoring is difficult.</li><li>The vertex gives the maximum or minimum point of a parabola.</li><li>For y = a(x − h)² + k, the vertex is (h, k).</li></ul>
+   <div class="example"><b>Try it:</b> Solve x² − 7x + 10 = 0.<br><span class="answer">Answer: x = 2 or x = 5.</span> Factor as (x − 2)(x − 5).</div>
+  </div></details>
+  <details class="study-lesson"><summary>5. Functions, exponents and equivalent expressions</summary><div class="lesson-content">
+   <p>A function assigns exactly one output to each allowed input. f(3) means substitute 3 everywhere you see x.</p>
+   <div class="formula">Exponent rules: aᵐ × aⁿ = aᵐ⁺ⁿ · aᵐ ÷ aⁿ = aᵐ⁻ⁿ · (aᵐ)ⁿ = aᵐⁿ</div>
+   <p><b>Example:</b> If f(x) = 2x² − 1, then f(3) = 2(3²) − 1 = 17.</p>
+   <p>Equivalent expressions have the same value for every allowed input. Expand brackets carefully, combine like terms, or factor to reveal structure.</p>
+   <div class="example"><b>Try it:</b> If g(x) = 3x − 4, find g(6).<br><span class="answer">Answer: 14.</span> 3(6) − 4 = 14.</div>
+  </div></details>
+  <details class="study-lesson"><summary>6. Data analysis, statistics and probability</summary><div class="lesson-content">
+   <p>Mean is the arithmetic average; median is the middle value after sorting; mode is the most frequent value; range is maximum minus minimum.</p>
+   <div class="formula">Mean = sum of values ÷ number of values</div>
+   <p><b>Example:</b> For 2, 4, 4, 10, the mean is 5 and the median is 4. The mode is 4 and the range is 8.</p>
+   <p>Read graph axes and units carefully. A scatterplot shows association, not necessarily causation. Probability is the number of favorable outcomes divided by the total number of equally likely outcomes.</p>
+   <div class="example"><b>Try it:</b> A bag has 3 red and 5 blue counters. What is the probability of picking red?<br><span class="answer">Answer: 3/8.</span></div>
+  </div></details>
+  <details class="study-lesson"><summary>7. Geometry and right-triangle trigonometry</summary><div class="lesson-content">
+   <p>Know the basic area and circumference formulas, and identify the correct units (square units for area, cubic units for volume).</p>
+   <div class="formula">Rectangle: A = lw · Triangle: A = ½bh · Circle: A = πr² · Circumference: C = 2πr</div>
+   <div class="formula">Pythagorean theorem: a² + b² = c² · SOH–CAH–TOA</div>
+   <p>For a right triangle, sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, and tan θ = opposite/adjacent.</p>
+   <div class="example"><b>Try it:</b> A right triangle has legs 6 and 8. Find the hypotenuse.<br><span class="answer">Answer: 10.</span> √(6² + 8²) = √100 = 10.</div>
+  </div></details>
+  <details class="study-lesson"><summary>8. SAT Math problem-solving strategy</summary><div class="lesson-content">
+   <ul><li>Read the final sentence first to identify what you must find.</li><li>Define variables and translate words into equations.</li><li>Estimate before calculating to catch unreasonable answers.</li><li>Use Desmos to inspect graphs, intersections and equivalent expressions when appropriate.</li><li>Check whether the question asks for a value, an interval, a unit, or a contextual interpretation.</li><li>If stuck, mark the question, move on, and return after securing easier points.</li></ul>
+   <div class="example"><b>Mini-check:</b> If a graph shows two lines crossing at (4, 7), that ordered pair is the solution to the system because it lies on both lines.</div>
+  </div></details>
+ </article>
+ <article class="study-subject" id="englishStudy">
+  <div class="study-subject-top"><div><h3>02 / SAT Reading &amp; Writing</h3><p>Reading skills, grammar rules, reasoning and worked examples</p></div><span class="revision-progress">English</span></div>
+  <details class="study-lesson" open><summary>1. Central ideas, main purpose and details</summary><div class="lesson-content">
+   <p>The central idea is the most important point a passage communicates. The main purpose explains why the author wrote it: to explain, argue, describe, compare, or challenge an idea.</p>
+   <h4>How to solve</h4><ul><li>Read the whole short passage, not just one sentence.</li><li>Summarize it in your own words in one sentence.</li><li>Choose an answer supported by the passage, not by outside knowledge.</li><li>Be careful with choices that are too broad, too narrow, or stronger than the text.</li></ul>
+   <div class="example"><b>Example:</b> A passage describes how urban gardens provide shade, absorb rainwater, and support pollinators. Its central idea is that urban gardens offer several environmental benefits.</div>
+   <div class="example"><b>Try it:</b> If a passage mainly compares two methods of restoring wetlands, what is its purpose?<br><span class="answer">Answer:</span> To compare approaches to wetland restoration.</div>
+  </div></details>
+  <details class="study-lesson"><summary>2. Evidence, inference and logical conclusions</summary><div class="lesson-content">
+   <p>An inference is a conclusion that follows from clues in the text. Evidence questions ask which detail best supports a claim or conclusion.</p>
+   <ul><li>Separate what the passage states from what it suggests.</li><li>Choose the smallest conclusion that the evidence fully supports.</li><li>For paired questions, identify the claim first, then find the evidence that proves it.</li></ul>
+   <div class="example"><b>Example:</b> “After the new bus lane opened, average commute times fell by 12 minutes.” A supported inference is that commutes became shorter on average; it does not prove every passenger saved 12 minutes.</div>
+   <div class="example"><b>Try it:</b> A researcher repeats an experiment with a larger sample and gets similar results. What does this most strongly suggest?<br><span class="answer">Answer:</span> The result may be more reliable or reproducible.</div>
+  </div></details>
+  <details class="study-lesson"><summary>3. Words in context and vocabulary</summary><div class="lesson-content">
+   <p>Questions often test the meaning a word has in this particular sentence, not its most familiar dictionary definition.</p>
+   <ul><li>Read the sentence before and after the word.</li><li>Replace the word with each answer choice and check whether the sentence keeps its meaning.</li><li>Notice contrast words such as although, however, and despite.</li></ul>
+   <div class="example"><b>Example:</b> “The scientist offered a tentative explanation, noting that more tests were needed.” Here tentative means provisional or not yet certain.</div>
+   <div class="example"><b>Try it:</b> “The editor removed redundant phrases to make the article shorter.” Redundant most nearly means what?<br><span class="answer">Answer: Unnecessary or repetitive.</span></div>
+  </div></details>
+  <details class="study-lesson"><summary>4. Transitions and logical relationships</summary><div class="lesson-content">
+   <p>A transition shows how one idea connects to another. Choose it based on the logical relationship, not just how it sounds.</p>
+   <ul><li><b>Addition:</b> furthermore, moreover, also.</li><li><b>Contrast:</b> however, nevertheless, in contrast.</li><li><b>Cause/result:</b> therefore, consequently, as a result.</li><li><b>Example:</b> for instance, specifically.</li><li><b>Sequence:</b> first, subsequently, finally.</li></ul>
+   <div class="example"><b>Try it:</b> “The first trial produced promising results. ____, the researchers repeated it with more participants.”<br><span class="answer">Answer: Therefore? Not necessarily. Better: “To confirm the finding” is the logical relationship; among transition choices, “Accordingly” can fit if the second action follows from the first.</span></div>
+  </div></details>
+  <details class="study-lesson"><summary>5. Sentence boundaries and punctuation</summary><div class="lesson-content">
+   <p>A complete sentence normally needs an independent clause: a subject and a verb expressing a complete thought.</p>
+   <div class="formula">Two independent clauses: period, semicolon, or comma + FANBOYS (for, and, nor, but, or, yet, so)</div>
+   <ul><li><b>Comma:</b> separates items, introductory elements, and some clauses; it cannot join two complete sentences by itself.</li><li><b>Semicolon:</b> joins closely related independent clauses.</li><li><b>Colon:</b> introduces an explanation, list, or example after a complete clause.</li><li><b>Apostrophe:</b> shows possession or missing letters; its/it's are different.</li></ul>
+   <div class="example"><b>Incorrect:</b> The data were incomplete, the team repeated the test.<br><b>Correct:</b> The data were incomplete, so the team repeated the test.<br><b>Try it:</b> Choose the correct form: “The experiment changed ____ results.” (its / it's)<br><span class="answer">Answer: its.</span> It shows possession.</div>
+  </div></details>
+  <details class="study-lesson"><summary>6. Form, structure and sense: grammar agreement</summary><div class="lesson-content">
+   <p>Make the parts of a sentence agree and keep the intended time and meaning consistent.</p>
+   <ul><li><b>Subject–verb agreement:</b> singular subjects take singular verbs; plural subjects take plural verbs.</li><li><b>Verb tense:</b> keep time relationships logical and consistent.</li><li><b>Pronouns:</b> make sure each pronoun clearly refers to the correct noun.</li><li><b>Modifiers:</b> place descriptive phrases next to the word they describe.</li><li><b>Parallel structure:</b> use matching grammatical forms in a list or comparison.</li></ul>
+   <div class="example"><b>Example:</b> “The collection of maps is valuable.” The subject is collection (singular), not maps.<br><b>Try it:</b> “The scientist, along with two assistants, ____ the samples.” (analyze / analyzes)<br><span class="answer">Answer: analyzes.</span> The subject is scientist.</div>
+  </div></details>
+  <details class="study-lesson"><summary>7. Expression of Ideas and rhetorical synthesis</summary><div class="lesson-content">
+   <p>These questions test whether you can communicate a specific idea clearly and use notes to meet a stated goal.</p>
+   <ul><li>Read the goal carefully: introduce a topic, emphasize a result, compare two things, or give an example.</li><li>Use only notes that help accomplish that goal.</li><li>Do not add facts that are not provided.</li><li>Choose the clearest concise sentence that meets the task.</li></ul>
+   <div class="example"><b>Notes:</b> A museum opened in 1920. It has 12 galleries. It welcomed 80,000 visitors last year.<br><b>Goal:</b> Emphasize visitor numbers.<br><span class="answer">Strong sentence:</span> The museum welcomed 80,000 visitors last year.</div>
+  </div></details>
+  <details class="study-lesson"><summary>8. Concision, precision and author’s purpose</summary><div class="lesson-content">
+   <p>The best answer is not always the shortest, but it should be clear, accurate, and free of unnecessary repetition.</p>
+   <ul><li>Remove repeated ideas and wordy phrases.</li><li>Choose words that express the exact intended meaning.</li><li>Keep tone and style appropriate to the passage.</li><li>Do not change the author's meaning just to make a sentence shorter.</li></ul>
+   <div class="example"><b>Wordy:</b> “Due to the fact that it was raining, the event was postponed.”<br><b>Concise:</b> “Because it was raining, the event was postponed.”<br><b>Try it:</b> Which is clearer: “At this point in time” or “now”?<br><span class="answer">Answer: “Now.”</span></div>
+  </div></details>
+ </article>
+ <p class="study-callout">This is a beginner study guide, not an official College Board publication. Use the current SAT Bluebook practice tests and official guidance alongside these lessons.</p>
+</section>
 <section class="details"><div class="detail-card"><h3>Student details</h3><div class="field"><label for="student">Student name</label><input id="student" placeholder="Enter student name" autocomplete="name"></div></div><div class="detail-card"><h3>Practice session</h3><div class="detail-fields"><div class="field"><label for="date">Exam date</label><input id="date" type="date"></div><div class="field"><label>Exam status</label><input id="examStatus" value="In progress" readonly aria-label="Exam status"></div></div></div></section>
 <section class="footer"><div><div class="save-title">Your progress is saved automatically</div><div class="save-state" id="status" role="status" aria-live="polite">Saved on this device in this browser.</div></div><div class="footer-actions"><button class="btn" id="resetAll">Reset all exams</button><button class="btn btn-dark" id="finish">Finish exam</button></div></section>
 <p class="fineprint">This tracker counts raw correct answers only; it does not calculate an official SAT scaled score. Your results are stored locally in this browser and are not synced across devices.</p>
@@ -213,7 +368,7 @@ function load(){const r=record();r.mathTopics=r.mathTopics||[];r.englishTopics=r
 $("student").addEventListener("input",()=>{record().student=$("student").value;persist()});$("date").addEventListener("change",()=>{record().date=$("date").value;persist()});exam.addEventListener("change",load);
 $("clear").addEventListener("click",()=>{if(!confirm("Clear all checked answers for this exam?"))return;const r=record();records[key()]={...blank(),student:r.student,date:r.date};persist("This exam's answers have been cleared.");load()});
 $("resetAll").addEventListener("click",()=>{if(!confirm("Delete all saved progress for all 10 exams?"))return;records={};persist("All practice exams have been reset.");load()});
-$("print").addEventListener("click",()=>window.print());$("finish").addEventListener("click",()=>{const r=record();r.finished=true;persist("Exam marked finished. You can still edit your answers.");notify("Practice Exam "+key()+" finished · "+(r.math.length+r.rw.length)+"/98 correct.")});
+$("print").addEventListener("click",()=>window.print());$("printStudy").addEventListener("click",()=>{document.body.classList.add("print-study");window.print()});window.addEventListener("afterprint",()=>document.body.classList.remove("print-study"));$("finish").addEventListener("click",()=>{const r=record();r.finished=true;persist("Exam marked finished. You can still edit your answers.");notify("Practice Exam "+key()+" finished · "+(r.math.length+r.rw.length)+"/98 correct.")});
 grid("mathGrid","math",44);grid("rwGrid","rw",54);buildRevision("mathRevision","math",revisionData.math);buildRevision("englishRevision","english",revisionData.english);load();
 })();
 </script></body></html>
