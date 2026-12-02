@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sleep Study — Raw Data Sheet</title>
+<style>
+:root{--ink:#202923;--muted:#68736c;--line:#d9ded8;--paper:#fff;--green:#315b48;--wash:#f3f5f1}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0eb;color:var(--ink);font:14px/1.45 Arial,Helvetica,sans-serif}
+.page{max-width:900px;margin:34px auto;padding:42px 48px;background:var(--paper);box-shadow:0 8px 35px #17251f12}
+.header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:2px solid var(--green);padding-bottom:20px}
+.kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--green);font-weight:700}
+h1{font: bold 34px/1.08 Georgia,serif;letter-spacing:-.7px;margin:8px 0}
+.subtitle{margin:0;color:var(--muted);font-size:13px}
+.stamp{border:1px solid var(--line);padding:10px 12px;text-align:center;min-width:112px}
+.stamp strong{display:block;font-size:23px;color:var(--green)}
+.stamp span{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.meta{display:flex;gap:28px;flex-wrap:wrap;padding:16px 0 13px;color:var(--muted);font-size:12px}
+.meta strong{color:var(--ink)}
+h2{font: bold 17px Georgia,serif;margin:12px 0 9px}
+table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+thead{background:var(--green);color:white}
+th{padding:10px 12px;text-align:left;font-size:10px;letter-spacing:.7px;text-transform:uppercase}
+td{padding:8px 12px;border-bottom:1px solid var(--line)}
+tbody tr:nth-child(even){background:var(--wash)}
+td:first-child{width:15%;color:var(--muted)}
+td:nth-child(2){width:28%;font-weight:700}
+.note{margin-top:15px;padding:10px 12px;border-left:3px solid var(--green);background:var(--wash);font-size:11px;color:var(--muted)}
+.actions{display:flex;justify-content:flex-end;margin:0 auto 14px;max-width:900px}
+button{border:0;background:var(--green);color:#fff;padding:10px 16px;border-radius:6px;font-weight:700;cursor:pointer}
+@media(max-width:650px){.page{margin:0;padding:25px 18px}.header{align-items:flex-start}.stamp{min-width:84px}.stamp strong{font-size:19px}h1{font-size:28px}table{font-size:11px}th,td{padding:8px 7px}}
+@page{size:A4 portrait;margin:14mm}
+@media print{
+ body{background:#fff;font-size:10pt}
+ .page{max-width:none;margin:0;padding:0;box-shadow:none}
+ .actions{display:none}
+ .header{padding-bottom:12pt}
+ h1{font-size:25pt}
+ .meta{padding:10pt 0;font-size:9pt}
+ h2{font-size:14pt}
+ table{font-size:9pt}
+ th{font-size:8pt;padding:7pt 9pt}
+ td{padding:6.5pt 9pt}
+ tr{break-inside:avoid}
+ .note{font-size:8pt;margin-top:10pt}
+}
+</style>
+</head>
+<body>
+<div class="actions"><button onclick="window.print()">Print data sheet</button></div>
+<main class="page">
+<header class="header">
+<div>
+<div class="kicker">Grade 12 · AP Statistics · Trimester 1</div>
+<h1>Our School in Numbers</h1>
+<p class="subtitle">Sleep Study — Raw Data Collection Sheet</p>
+</div>
+<div class="stamp"><strong>30</strong><span>Sample records</span></div>
+</header>
+<div class="meta">
+<span><strong>Group:</strong> Beshoy · Tony · Fady</span>
+<span><strong>Topic:</strong> Student sleep habits</span>
+<span><strong>Sample size:</strong> n = 30</span>
+</div>
+<h2>Raw survey responses</h2>
+<table>
+<thead><tr><th>Student no.</th><th>Hours slept</th><th>Main reason staying up late</th></tr></thead>
+<tbody>
+<tr><td>01</td><td>5 hours</td><td>Phone or social media</td></tr>
+<tr><td>02</td><td>6 hours</td><td>Studying or homework</td></tr>
+<tr><td>03</td><td>7 hours</td><td>Phone or social media</td></tr>
+<tr><td>04</td><td>6 hours</td><td>Studying or homework</td></tr>
+<tr><td>05</td><td>8 hours</td><td>Gaming</td></tr>
+<tr><td>06</td><td>7 hours</td><td>Phone or social media</td></tr>
+<tr><td>07</td><td>5 hours</td><td>Stress or overthinking</td></tr>
+<tr><td>08</td><td>6 hours</td><td>Phone or social media</td></tr>
+<tr><td>09</td><td>7 hours</td><td>Studying or homework</td></tr>
+<tr><td>10</td><td>8 hours</td><td>Watching TV or movies</td></tr>
+<tr><td>11</td><td>7 hours</td><td>Phone or social media</td></tr>
+<tr><td>12</td><td>6 hours</td><td>Studying or homework</td></tr>
+<tr><td>13</td><td>9 hours</td><td>Other</td></tr>
+<tr><td>14</td><td>8 hours</td><td>Phone or social media</td></tr>
+<tr><td>15</td><td>7 hours</td><td>Gaming</td></tr>
+<tr><td>16</td><td>6 hours</td><td>Stress or overthinking</td></tr>
+<tr><td>17</td><td>8 hours</td><td>Studying or homework</td></tr>
+<tr><td>18</td><td>9 hours</td><td>Phone or social media</td></tr>
+<tr><td>19</td><td>7 hours</td><td>Studying or homework</td></tr>
+<tr><td>20</td><td>5 hours</td><td>Phone or social media</td></tr>
+<tr><td>21</td><td>8 hours</td><td>Gaming</td></tr>
+<tr><td>22</td><td>6 hours</td><td>Studying or homework</td></tr>
+<tr><td>23</td><td>7 hours</td><td>Phone or social media</td></tr>
+<tr><td>24</td><td>9 hours</td><td>Stress or overthinking</td></tr>
+<tr><td>25</td><td>8 hours</td><td>Watching TV or movies</td></tr>
+<tr><td>26</td><td>7 hours</td><td>Studying or homework</td></tr>
+<tr><td>27</td><td>10 hours</td><td>Other</td></tr>
+<tr><td>28</td><td>6 hours</td><td>Phone or social media</td></tr>
+<tr><td>29</td><td>8 hours</td><td>Studying or homework</td></tr>
+<tr><td>30</td><td>7 hours</td><td>Phone or social media</td></tr>
+</tbody>
+</table>
+<div class="note"><strong>Data status:</strong> This is a simulated example dataset created for practice. It is not a record of actual student survey responses.</div>
+</main>
+</body>
+</html>
